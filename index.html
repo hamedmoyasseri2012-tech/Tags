@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>starter-project</title>
+  </head>
+
+  <body class="bg-[#5a7bff]">
+    <main class="h-screen flex justify-center items-center gap-2">
+      <div
+        class="bg-white flex flex-col justify-center items-start w-140 min-h-56 rounded-xl p-4 gap-4"
+      >
+        <div class="flex gap-2 items-center justify-center">
+          <i class="fas fa-tags"></i>
+          <h2 class="text-2xl font-bold">Tags</h2>
+        </div>
+        <div>
+          <p class="font-medium">Press Enter or add comma after each tag</p>
+        </div>
+
+        <!-- <ul id="tags"></ul> -->
+
+        <ul
+          id="list"
+          class="border w-130 min-h-12 rounded-xl flex justify-end flex-row-reverse flex-wrap pt-2 pl-2"
+        >
+          <input class="w-21 h-8 outline-none" type="text" id="inputText" />
+        </ul>
+        <div class="flex justify-center gap-72 items-center">
+          <p id="count" class="w-32 h-4.5">10 remaining tags</p>
+          <button
+            id="Removebtn"
+            class="bg-[#587bff] text-white rounded-xl w-27.5 h-10 text-center justify-center"
+          >
+            Remove all
+          </button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
