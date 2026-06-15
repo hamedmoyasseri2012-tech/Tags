@@ -3,50 +3,76 @@ import "@fortawesome/fontawesome-free/css/all.min.css";
 
 const ulEl = document.getElementById("list");
 const tagsEl = document.getElementById("count");
-const removeBtnEl = document.getElementById("removebtn");
+const removeBtnEl = document.getElementById("Removebtn");
 const inputEl = document.getElementById("inputText");
-// const tagsEl = document.getElementById("tags");
 
 let tags = [];
+const maxTags = 10;
 
-console.log(ulEl);
-console.log(tagsEl);
-console.log(removeBtnEl);
+function updateCount() {
+  tagsEl.textContent = `${maxTags - tags.length} remaining tags`;
+}
 
-ulEl.addEventListener("keydown", function (event) {
-  let valueIn = inputEl.value;
+function renderTags() {
+  ulEl.querySelectorAll(".tag").forEach((li) => li.remove());
 
+  tags
+    .slice()
+    .reverse()
+    .forEach((tag, index) => {
+      ulEl.insertAdjacentHTML(
+        "afterbegin",
+        `
+        <li
+          class="tag border border-[#dedcde] bg-[#dedcde] flex flex-row rounded-xl gap-2 items-center px-2 py-1 mr-2 mb-2"
+        >
+          <span>${tag}</span>
+          <i class="fa-solid fa-xmark cursor-pointer" data-index="${
+            tags.length - 1 - index
+          }"></i>
+        </li>
+        `,
+      );
+    });
+
+  updateCount();
+}
+
+inputEl.addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
-    tags.push(valueIn);
-    console.log(tags);
+    event.preventDefault();
 
-    // console.log(valueIn);
-    // console.log("to Press Enter");
+    let valueIn = inputEl.value.trim();
 
-    ulEl.querySelectorAll(".tag").forEach((li) => {
-      li.remove;
-    });
+    if (!valueIn) return;
 
-    tags.forEach((tag) => {
-      //   tags.innerHTML += "";
+    if (tags.length >= maxTags) {
+      alert("");
+      return;
+    }
 
-      ulEl.innerHTML += `
-      <li class ="tag
-       border border-[#dedcde] bg-[#dedcde] flex flex-wrap flex-row rounded-xl gap-2 items-center justify-center pl-2 pt-2 text-center  " >
-      <span class = "text-center items-center ">${tag}</span>
-      <i class="fa-solid fa-xmark" onclick="remove(this, '')" id="del">
-      </i>
-      </li>
-      `;
-    });
+    if (!tags.includes(valueIn)) {
+      tags.push(valueIn);
+      renderTags();
+    }
 
-    // valueIn = data.innerHTML;
+    inputEl.value = "";
   }
 });
 
-// ${
-//     let delEl== document.getElementById("del");
+ulEl.addEventListener("click", function (event) {
+  if (event.target.classList.contains("fa-xmark")) {
+    const index = Number(event.target.dataset.index);
 
-//     delEl.addEventListener("click", () => {
-//   valueIn = "";
-// })}
+    tags.splice(index, 1);
+
+    renderTags();
+  }
+});
+
+removeBtnEl.addEventListener("click", () => {
+  tags = [];
+  renderTags();
+});
+
+updateCount();
